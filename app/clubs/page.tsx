@@ -11,10 +11,12 @@ export default function ClubsPage() {
           text="Book a slot for you and your friends."
         />
         <MediaBlock
+          image="/clubs/clubs-2.jpeg"
           title="Swimming pool"
           text="Open sessions and lane times."
         />
         <MediaBlock
+          image="/clubs/clubs-3.jpeg"
           title="University teams"
           text="Trials, training days and match results."
         />
