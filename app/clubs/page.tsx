@@ -7,19 +7,11 @@ export default function ClubsPage() {
       <section className="space-y-6">
         <MediaBlock
           image="/clubs/clubs-1.jpeg"
-          title="Football pitch"
-          text="Book a slot for you and your friends."
+          title="Awareness service charity club"
+          text=""
         />
-        <MediaBlock
-          image="/clubs/clubs-2.jpeg"
-          title="Swimming pool"
-          text="Open sessions and lane times."
-        />
-        <MediaBlock
-          image="/clubs/clubs-3.jpeg"
-          title="University teams"
-          text="Trials, training days and match results."
-        />
+        <MediaBlock image="/clubs/clubs-2.jpeg" title="Pace" text="" />
+        <MediaBlock image="/clubs/clubs-3.jpeg" title="MIU theatre" text="" />
       </section>
     </div>
   );

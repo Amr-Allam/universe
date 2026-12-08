@@ -6,17 +6,16 @@ export default function LecturesPage() {
       <h1 className="text-4xl font-extrabold tracking-tight">Lectures</h1>
       <section className="space-y-6">
         <MediaBlock
-          title="Weekly timetable"
-          text="Your classes from Sunday to Thursday."
+          image="/lectures/lectures-1.jpeg"
+          title="Ancient Egyptian history"
+          text=""
         />
         <MediaBlock
-          title="Lecture notes"
-          text="Slides and recordings, sorted by course."
+          image="/lectures/lectures-2.jpeg"
+          title="Reporting"
+          text=""
         />
-        <MediaBlock
-          title="Exam schedule"
-          text="Dates, halls and what to bring."
-        />
+        <MediaBlock image="/lectures/lectures-3.jpeg" title="English" text="" />
       </section>
     </div>
   );
