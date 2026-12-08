@@ -1,14 +1,20 @@
-import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/navbar";
+import TopBar from "@/components/top-bar";
+import BottomNav from "@/components/bottom-nav";
 
-const geist = Geist({ subsets: ["latin"] });
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+});
 
 export const metadata: Metadata = {
-  title: "University Guide",
-  description: "Everything the university offers to make student life easier.",
+  title: "Campus",
+  description: "Everything the university offers, in one place.",
 };
+
+export const viewport: Viewport = { viewportFit: "cover" };
 
 export default function RootLayout({
   children,
@@ -17,9 +23,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${geist.className} antialiased`}>
-        <Navbar />
-        <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
+      <body className={`${bricolage.variable} font-sans antialiased`}>
+        <TopBar />
+        <main className="mx-auto max-w-2xl px-5 pb-36 pt-24">{children}</main>
+        <BottomNav />
       </body>
     </html>
   );

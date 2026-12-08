@@ -1,56 +1,19 @@
-import Link from "next/link";
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import MediaBlock from "@/components/media-block";
 
-const sections = [
-  {
-    href: "/lectures",
-    title: "Lectures",
-    description: "Weekly schedule by course, hall, and time.",
-  },
-  {
-    href: "/sports",
-    title: "Sports",
-    description: "Facilities and opening hours.",
-  },
-  {
-    href: "/food",
-    title: "Food",
-    description: "Restaurants, offers, and subscriptions.",
-  },
-];
-
-export default function Home() {
+export default function HomePage() {
   return (
     <div className="space-y-8">
-      <section className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">
-          University Guide
-        </h1>
-        <p className="max-w-prose text-muted-foreground">
-          Find what the university offers to make student life easier.
-        </p>
+      <MediaBlock
+        variant="feature"
+        title="This week on campus"
+        text="Open days, deadlines and events at a glance. Swap this block for your biggest announcement."
+      />
+      <section className="space-y-6">
+        <h2 className="text-xl font-bold">Good to know</h2>
+        <MediaBlock title="Registration closes Friday" text="Add your courses before the deadline." />
+        <MediaBlock title="Library open until midnight" text="Extended hours during the exam period." />
+        <MediaBlock title="New study rooms" text="Book a room in Building C from the front desk." />
       </section>
-      <div className="grid gap-4 sm:grid-cols-3">
-        {sections.map((s) => (
-          <Link
-            key={s.href}
-            href={s.href}
-            className="rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2"
-          >
-            <Card className="h-full transition-colors hover:bg-muted/50">
-              <CardHeader>
-                <CardTitle>{s.title}</CardTitle>
-                <CardDescription>{s.description}</CardDescription>
-              </CardHeader>
-            </Card>
-          </Link>
-        ))}
-      </div>
     </div>
   );
 }
