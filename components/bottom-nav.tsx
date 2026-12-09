@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { GraduationCap, Home, User, Utensils, Trophy } from "lucide-react";
+import { User } from "lucide-react";
+import NavIcon from "@/components/nav-icon";
 
 const tabs = [
-  { href: "/lectures", label: "Lectures", Icon: GraduationCap },
-  { href: "/food", label: "Food", Icon: Utensils },
-  { href: "/", label: "Home", Icon: Home },
-  { href: "/clubs", label: "Clubs", Icon: Trophy },
-  { href: "/profile", label: "Profile", Icon: User },
+  { href: "/lectures", label: "Lectures", icon: "/icons/lectures.svg" },
+  { href: "/food", label: "Food", icon: "/icons/food.svg" },
+  { href: "/", label: "Home", icon: "/icons/home.svg" },
+  { href: "/clubs", label: "Clubs", icon: "/icons/clubs.svg" },
+  { href: "/profile", label: "Profile", Icon: User }, // no custom icon yet
 ];
 
 export default function BottomNav() {
@@ -35,23 +36,28 @@ export default function BottomNav() {
           }}
         />
 
-        {tabs.map(({ href, label, Icon }, i) => {
+        {tabs.map(({ href, label, icon, Icon }, i) => {
           const active = i === activeIndex;
           return (
             <li key={href} className="relative z-10 flex-1">
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-0.5 rounded-full py-2 text-xs font-medium transition-[color,transform] duration-200 active:scale-90 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper ${
+                className={`flex flex-col items-center gap-0.5 rounded-full py-1.5 text-xs font-medium transition-[color,transform] duration-200 active:scale-90 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper ${
                   active ? "text-ink" : "text-paper/75 hover:text-paper"
                 }`}
               >
-                <Icon
-                  className={`size-5 transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] motion-reduce:transition-none ${
+                <span
+                  className={`grid size-7 place-items-center transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] motion-reduce:transition-none ${
                     active ? "-translate-y-px scale-110" : ""
                   }`}
-                  aria-hidden
-                />
+                >
+                  {icon ? (
+                    <NavIcon src={icon} className="size-7" />
+                  ) : (
+                    Icon && <Icon className="size-5" aria-hidden />
+                  )}
+                </span>
                 {label}
               </Link>
             </li>
