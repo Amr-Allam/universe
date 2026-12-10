@@ -4,17 +4,19 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { User } from "lucide-react";
 import NavIcon from "@/components/nav-icon";
+import { useState } from "react";
+import RocketHomeIcon from "@/components/rocket-home-icon";
 
 const tabs = [
   { href: "/lectures", label: "Lectures", icon: "/icons/lectures.svg" },
   { href: "/food", label: "Food", icon: "/icons/food.svg" },
   { href: "/", label: "Home", icon: "/icons/home.svg" },
   { href: "/clubs", label: "Clubs", icon: "/icons/clubs.svg" },
-  { href: "/profile", label: "Profile", Icon: User }, // no custom icon yet
+  { href: "/profile", label: "Profile", icon: "/icons/profile.svg" },
 ];
-
 export default function BottomNav() {
   const pathname = usePathname();
+  const [homeBurst, setHomeBurst] = useState(0);
   const activeIndex = tabs.findIndex(({ href }) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href),
   );
@@ -36,13 +38,16 @@ export default function BottomNav() {
           }}
         />
 
-        {tabs.map(({ href, label, icon, Icon }, i) => {
+        {tabs.map(({ href, label, icon }, i) => {
           const active = i === activeIndex;
           return (
             <li key={href} className="relative z-10 flex-1">
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
+                onClick={
+                  href === "/" ? () => setHomeBurst((n) => n + 1) : undefined
+                }
                 className={`flex flex-col items-center gap-0.5 rounded-full py-1.5 text-xs font-medium transition-[color,transform] duration-200 active:scale-90 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper ${
                   active ? "text-ink" : "text-paper/75 hover:text-paper"
                 }`}
@@ -52,10 +57,13 @@ export default function BottomNav() {
                     active ? "-translate-y-px scale-110" : ""
                   }`}
                 >
-                  {icon ? (
-                    <NavIcon src={icon} className="size-7" />
+                  {href === "/" ? (
+                    <RocketHomeIcon trigger={homeBurst} className="size-8" />
                   ) : (
-                    Icon && <Icon className="size-5" aria-hidden />
+                    <NavIcon
+                      src={icon}
+                      className={href === "/profile" ? "size-7" : "size-8"}
+                    />
                   )}
                 </span>
                 {label}

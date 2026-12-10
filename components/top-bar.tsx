@@ -17,7 +17,7 @@ export default function TopBar() {
           href="/community"
           className="flex items-center gap-2 rounded-full border-2 border-ink px-4 py-1.5 font-semibold transition-colors hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
-          <Users className="size-4" aria-hidden />
+          <NavIcon src="/icons/community.svg" className="size-7" />
           Community
         </Link>
       </div>

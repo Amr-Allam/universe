@@ -10,7 +10,7 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "Campus",
+  title: "UiVerse",
   description: "Everything the university offers, in one place.",
 };
 
