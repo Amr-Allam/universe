@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Users } from "lucide-react";
+import Image from "next/image";
 import NavIcon from "@/components/nav-icon";
 
 const POINTS = 120; // replace with real data later
@@ -13,9 +13,20 @@ export default function TopBar() {
           <span className="font-semibold">{POINTS} points</span>
         </div>
 
+        <Link href="/" aria-label="Home">
+          <Image
+            src="/logo.png"
+            alt="UiVerse logo"
+            width={120}
+            height={120}
+            preload
+            className="h-16 w-auto"
+          />
+        </Link>
+
         <Link
           href="/community"
-          className="flex items-center gap-2 rounded-full border-2 border-ink px-4 py-1.5 font-semibold transition-colors hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          className="flex w-fit items-center gap-2 justify-self-end rounded-full border-2 border-ink px-4 py-1.5 font-semibold transition-colors hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           <NavIcon src="/icons/community.svg" className="size-7" />
           Community

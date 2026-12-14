@@ -10,7 +10,7 @@ export default function ClubsPage() {
           title="Awareness service charity club"
           text=""
         />
-        <MediaBlock image="/clubs/clubs-2.jpeg" title="Pace" text="" />
+        <MediaBlock image="/clubs/clubs-2.jpeg" title="ActiveX" text="" />
         <MediaBlock image="/clubs/clubs-3.jpeg" title="MIU theatre" text="" />
       </section>
     </div>
