@@ -15,6 +15,18 @@ export default function HomePage() {
         title="This week on campus"
         text="Open days, deadlines and events at a glance. Swap this block for your biggest announcement."
       />
+      <MediaBlock
+        image="/home/home-3.jpeg"
+        variant="feature"
+        title="This week on campus"
+        text="Open days, deadlines and events at a glance. Swap this block for your biggest announcement."
+      />
+      <MediaBlock
+        image="/home/home-4.jpeg"
+        variant="feature"
+        title="This week on campus"
+        text="Open days, deadlines and events at a glance. Swap this block for your biggest announcement."
+      />
     </div>
   );
 }
